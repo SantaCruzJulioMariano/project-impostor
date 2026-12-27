@@ -32,16 +32,6 @@
           "backgroundColor": "#631eb2",
           "image": "./assets/images/favicon.png",
           "imageWidth": 76
-        },
-        "expo-build-properties",
-        {
-          "android": {
-            "buildArchs": [
-              "arm64-v8a"
-            ],
-            "enableProguardInReleaseBuilds": true,
-            "enableShrinkResourcesInReleaseBuilds": true
-          }
         }
       ],
       "expo-build-properties"
