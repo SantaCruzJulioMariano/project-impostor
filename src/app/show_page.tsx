@@ -1,21 +1,21 @@
-import { useRouter, useLocalSearchParams } from "expo-router";
-import { StyleSheet, Pressable, Text, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import CharacterCard from "../components/CharacterCard";
-import { SECRETWORDS } from "../constants/characters";
+import { CATEGORIES } from "../constants/characters_categories";
 
 
 export default function ShowPage() {
     const router = useRouter();
-    const { code, wordId } = useLocalSearchParams<{ code: string, wordId: string }>();
-    const secretWord = SECRETWORDS.find((sw) => sw.id === wordId)
+    const { code, wordId, category } = useLocalSearchParams<{ code: string, wordId: string, category: string }>();
+    const secretWord = CATEGORIES[Number(category)].pool.find((sw) => sw.id === wordId)
     const isImpostor = code.charAt(0) === 't' ? false : true;
     
     const nextPage = () => {
         if (code.length == 1) {
-            router.push({ pathname: '/' });
+            router.push({ pathname: '/', params: { prevCategories: "0102061011" } });
         }
         else {
-            router.push({ pathname: '/curtain_page', params: { code: code.slice(1), wordId: wordId } })
+            router.push({ pathname: '/curtain_page', params: { code: code.slice(1), wordId: wordId, category: category } })
         }
     };
 

@@ -18,15 +18,18 @@ export const SECRETWORDS: SecretWord[] = [
 [ADULT_ANIMATION, CLASSIC_ANIMATION, GEN_Z_ANIMATION, POPULAR_ANIME, COMPETITIVE_VIDEOGAME,
 ARCADE_VIDEOGAME, NARRATIVE_VIDEOGAME, ANIMATED_MOVIE, LIVE_ACTION_MOVIE, COMIC_BOOK, LITERATURE_BOOK];
 
-Animaciones Adultas (ej: BoJack Horseman, The Simpsons, ...)
-Animaciones Clasicas (ej: Looney Tunes, Mickey Mouse, ...)
-Animaciones Dosmileras (ej: Bob Esponja, The Amazing World of Gumball)
-Animes Populares (ej: Dragon Ball, Naruto, ...)
-Videojuegos Competitivos (ej: Overwatch, League of Legends, ...)
-Videojuegos Arcade (ej: Sonic the Hedgehod, Street Fighters)
-Videojuegos Narrativos (ej: Read Dead Redemption 2, The Witcher, ...)
-Peliculas Animadas (ej: The Little Mermaid, Despicable Me, ...)
-Peliculas Live Action (ej: Star Wars, The Matrix, ...)
-Comics (ej: Invencible, X-Men, ...)
-Libros (ej: Harry Potter, Narnia, ...)
+[adult_animation, classic_animation, gen_z_animation, popular_anime, competitive_videogame,
+arcade_videogame, narrative_videogame, animated_movie, live_action_movie, comic_book, literature_book];
+
+ADULT_ANIMATION (ej: BoJack Horseman, The Simpsons, ...)
+CLASSIC_ANIMATION (ej: Looney Tunes, Mickey Mouse, ...)
+GEN_Z_ANIMATION (ej: Bob Esponja, The Amazing World of Gumball)
+POPULAR_ANIME (ej: Dragon Ball, Naruto, ...)
+COMPETITIVE_VIDEOGAME (ej: Overwatch, League of Legends, ...)
+ARCADE_VIDEOGAME (ej: Sonic the Hedgehod, Street Fighters)
+NARRATIVE_VIDEOGAME (ej: Read Dead Redemption 2, The Witcher, ...)
+ANIMATED_MOVIE (ej: The Little Mermaid, Despicable Me, ...)
+LIVE_ACTION_MOVIE (ej: Star Wars, The Matrix, ...)
+COMIC_BOOK (ej: Invencible, X-Men, ...)
+LITERATURE_BOOK (ej: Harry Potter, Narnia, ...)
 */

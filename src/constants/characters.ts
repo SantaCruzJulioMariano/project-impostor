@@ -1349,6 +1349,6 @@ export const SECRETWORDS: SecretWord[] = [
     { id: 'makoto_niijima', word: 'Makoto Niijima', context: 'Persona 5' },
     { id: 'yu_narukami', word: 'Yu Narukami', context: 'Persona 4' },
     { id: 'makoto_yuki', word: 'Makoto Yuki', context: 'Persona 3' },
-]
+];
 
 export const WORDSAMOUNT: number = SECRETWORDS.length;
