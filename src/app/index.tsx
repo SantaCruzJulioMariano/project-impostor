@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import PopupMenu, { PopupMenuOption } from "../components/PopupMenu";
@@ -9,25 +9,22 @@ export default function Home() {
   const [innocents, setInnocents] = useState(2);
   const [impostors, setImpostors] = useState(1);
   const [menuVisible, setMenuVisible] = useState(false);
+  const { prevCategories } = useLocalSearchParams<{ prevCategories?: string }>();
 
-  //console.log("Arranca idnex");
+  let temp = CATEGORIES.map(() => false);
 
-  //const {prevCategories} = useLocalSearchParams<{ prevCategories?: string }>();
-  const [selectedCategories, setSelectedCategories] = useState(CATEGORIES.map(() => true));
-
-  const changeCategories = (index: number) => {
-    setSelectedCategories(selectedCategories.map((c, i) => i === index ? !c : c));
+  if (prevCategories) {
+    for (let i = 0; i < prevCategories.length;) {
+      const index = Number(prevCategories.slice(i, i + 2));
+      temp[index] = true;
+      i = i + 2;
+    }
+  }
+  else {
+    temp = temp.map(() => true);
   }
 
-/*  if (prevCategories) {
-    let temp = CATEGORIES.map(() => false);
-    for (let i = 0; i < prevCategories.length;) {
-      const index = Number(prevCategories.slice(i,i+2));
-      //temp[index] = true;
-      changeCategories(index);
-      i = i+ 2;
-    }
-  }*/
+  const [selectedCategories, setSelectedCategories] = useState(temp);
 
   const changeInnocents = (value: number) => {
     if (innocents + value >= 0) {
@@ -41,14 +38,19 @@ export default function Home() {
     }
   }
 
-  const options: PopupMenuOption[] = CATEGORIES.map((c, i) => {
-    const btn: PopupMenuOption = {
-      label: c.id,
-      color: selectedCategories[i] ? '#333' : '#a1a1a1',
-      onPress: () => changeCategories(i),
-    }
-    return btn;
-  });
+  const changeCategories = (index: number) => {
+    setSelectedCategories(selectedCategories.map((c, i) => i === index ? !c : c));
+  }
+
+  const enableToString = (enableCategories: number[]) => {
+    let actualCategories = "";
+    console.log("ants: " +actualCategories);
+    
+    enableCategories.map((c) => { if (c < 10) { actualCategories += "0" } actualCategories += c });
+    console.log("dsp: " +actualCategories);
+    
+    return actualCategories;
+  }
 
   const startGame = () => {
     /*const randomCategoryId = selectedCategories[Math.floor(Math.random() * selectedCategories.length)];
@@ -95,8 +97,23 @@ export default function Home() {
       }
     }
 
-    router.push({ pathname: '/curtain_page', params: { code: randomCode, wordId: wordId, category: randomCategory } })
+    router.push({
+      pathname: '/curtain_page',
+      params: {
+        code: randomCode, wordId: wordId, category: randomCategory,
+        prevCategories: (enableCategories.length === selectedCategories.length) ? "" : enableToString(enableCategories)
+      }
+    })
   }
+
+  const options: PopupMenuOption[] = CATEGORIES.map((c, i) => {
+    const btn: PopupMenuOption = {
+      label: c.id,
+      color: selectedCategories[i] ? '#333' : '#a1a1a1',
+      onPress: () => changeCategories(i),
+    }
+    return btn;
+  });
 
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>

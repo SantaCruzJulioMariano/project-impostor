@@ -6,16 +6,16 @@ import { CATEGORIES } from "../constants/characters_categories";
 
 export default function ShowPage() {
     const router = useRouter();
-    const { code, wordId, category } = useLocalSearchParams<{ code: string, wordId: string, category: string }>();
+    const { code, wordId, category, prevCategories } = useLocalSearchParams<{ code: string, wordId: string, category: string, prevCategories: string }>();
     const secretWord = CATEGORIES[Number(category)].pool.find((sw) => sw.id === wordId)
     const isImpostor = code.charAt(0) === 't' ? false : true;
     
     const nextPage = () => {
         if (code.length == 1) {
-            router.push({ pathname: '/', params: { prevCategories: "0102061011" } });
+            router.push({ pathname: '/', params: { prevCategories: prevCategories } });
         }
         else {
-            router.push({ pathname: '/curtain_page', params: { code: code.slice(1), wordId: wordId, category: category } })
+            router.push({ pathname: '/curtain_page', params: { code: code.slice(1), wordId: wordId, category: category, prevCategories: prevCategories } })
         }
     };
 

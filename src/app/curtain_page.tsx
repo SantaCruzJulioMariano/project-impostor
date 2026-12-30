@@ -4,13 +4,13 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CurtainPage() {
     const router = useRouter();
-    const { code , wordId, category } = useLocalSearchParams<{ code: string, wordId: string, category: string }>();
+    const { code , wordId, category,prevCategories } = useLocalSearchParams<{ code: string, wordId: string, category: string, prevCategories: string }>();
     
     return (
         <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
             <Image source={require("../../assets/images/icon.png")} style={styles.image} resizeMode="contain"></Image>
             <Pressable
-                onPress={() => {router.push({ pathname: '/show_page', params: { code: code, wordId: wordId, category: category } })}}
+                onPress={() => {router.push({ pathname: '/show_page', params: { code: code, wordId: wordId, category: category, prevCategories: prevCategories } })}}
             >
                 <Text style={styles.title}>Revelar</Text>
             </Pressable>
