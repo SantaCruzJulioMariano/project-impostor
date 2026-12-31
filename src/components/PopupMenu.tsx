@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import {
     Animated,
     Modal,
-    StyleSheet,
     Text, TouchableOpacity, TouchableWithoutFeedback,
     View,
 } from 'react-native';
+import { styles } from '../constants/theme';
 
 export interface PopupMenuOption {
     label: string;
@@ -83,7 +83,7 @@ export default function PopupMenu({
                                     <Text
                                         style={[
                                             styles.optionText,
-                                            { color: option.color ?? '#333' },
+                                            { color: option.color ?? "#631eb2"},//'#333' },
                                         ]}
                                     >
                                         {option.label}
@@ -97,36 +97,3 @@ export default function PopupMenu({
         </Modal>
     );
 }
-
-const styles = StyleSheet.create({
-    overlay: {
-        flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.35)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 20,
-    },
-    menu: {
-        width: '85%',
-        maxWidth: 320,
-        backgroundColor: '#fff',
-        borderRadius: 16,
-        paddingVertical: 8,
-        elevation: 10,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 5 },
-        shadowOpacity: 0.2,
-        shadowRadius: 10,
-    },
-    option: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingVertical: 15,
-        paddingHorizontal: 20,
-        gap: 14,
-    },
-    optionText: {
-        fontSize: 16,
-        fontWeight: '500',
-    },
-});

@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import CharacterCard from "../components/CharacterCard";
 import { CATEGORIES } from "../constants/characters_categories";
+import { styles } from "../constants/theme";
 
 
 export default function ShowPage() {
@@ -20,7 +21,7 @@ export default function ShowPage() {
     };
 
     return (
-        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <View style={styles.main}>
             <CharacterCard
                 word={secretWord?.word}
                 context={secretWord?.context}
@@ -36,10 +37,3 @@ export default function ShowPage() {
         </View>
     );
 }
-
-
-const styles = StyleSheet.create({
-    board: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 20, gap: 22 },
-    title: { fontSize: 30, fontWeight: '700', color: '#1B2430', textAlign: 'center' },
-    subtitle: { fontSize: 22, fontWeight: '700', color: '#5B6675', textAlign: 'center' },
-})

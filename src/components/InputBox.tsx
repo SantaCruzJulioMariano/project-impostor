@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
+import { styles } from '@/constants/theme';
+import { useState } from 'react';
+import { Text, TextInput, TextInputProps, View } from 'react-native';
+
 
 export type InputBoxProps = Omit<TextInputProps, 'value' | 'onChangeText' | 'style'> & {
   subtitle: string;
@@ -26,12 +28,3 @@ export default function InputBox({ subtitle, value, onChangeText, onFocus, onBlu
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  input: {
-    borderWidth: 1.5, borderColor: "#ba33de", borderRadius: 8,
-    paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, color: "#bf8fe7",
-  },
-  focused: { borderColor: "#631eb2" },
-  subtitle: { marginTop: 6, fontSize: 13, color: "#8649be" },
-});
