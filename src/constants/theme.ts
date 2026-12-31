@@ -97,4 +97,9 @@ export const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '500',
     },
+    error: {
+        fontSize: 12 * fontAdjust,
+        color: '#B2009D',
+        fontStyle: 'italic',
+    },
 })

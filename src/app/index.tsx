@@ -7,6 +7,7 @@ import { styles } from "../constants/theme";
 
 export default function Home() {
   const router = useRouter();
+  const [errorMessage, setErrorMessage] = useState("");
   const [innocents, setInnocents] = useState(2);
   const [impostors, setImpostors] = useState(1);
   const [menuVisible, setMenuVisible] = useState(false);
@@ -30,17 +31,20 @@ export default function Home() {
   const changeInnocents = (value: number) => {
     if (innocents + value >= 0) {
       setInnocents(innocents + value);
+      setErrorMessage("");
     }
   }
 
   const changeImpostors = (value: number) => {
     if (impostors + value >= 0) {
       setImpostors(impostors + value);
+      setErrorMessage("");
     }
   }
 
   const changeCategories = (index: number) => {
     setSelectedCategories(selectedCategories.map((c, i) => i === index ? !c : c));
+    setErrorMessage("");
   }
 
   const enableToString = (enableCategories: number[]) => {
@@ -54,13 +58,19 @@ export default function Home() {
   }
 
   const startGame = () => {
+    if (innocents+impostors <= 2){
+      Alert.alert('Cantidad de jugadores insuficiente', 'Asegurate de seleccionar al menos 3 jugadores');
+      setErrorMessage("Cantidad de jugadores insuficiente");
+      return;
+    }
+
     const enableCategories: number[] = [];
     selectedCategories.map((c, i) => { if (c === true) { enableCategories.push(i); } });
 
     console.log(enableCategories.length);
 
     if (enableCategories.length === 0) {
-      Alert.alert('Ninguna categoria seleccionada', 'Selecciona al menos una categoria para jugar');
+      setErrorMessage('Ninguna categoria seleccionada');
       return;
     }
 
@@ -142,11 +152,13 @@ export default function Home() {
         <Pressable onPress={() => { changeImpostors(1) }}><Text style={styles.button}>{'>'}</Text></Pressable>
       </View>
       <Pressable
-        style={{padding: 20 , margin: 5}}
+        style={{padding: 20 , margin: 5, borderWidth: 2, borderRadius: 10,
+          borderStyle: 'dotted', borderColor: errorMessage!="" ? '#7F006E' : "rgba(0,0,0,0)"}}
         onPress={startGame}
       >
         <Text style={styles.title}>Iniciar</Text>
       </Pressable>
+      <Text style={styles.error}>{errorMessage}</Text>
     </View>
   );
 }
